@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ${APP_PREFIX}-ingress
+  labels:
+    app.kubernetes.io/name: grupp-5
+    app.kubernetes.io/instance: ${APP_PREFIX}
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - ${APP_HOST}
+  rules:
+    - host: ${APP_HOST}
+      http:
+        paths:
+          - path: /socket.io
+            pathType: Prefix
+            backend:
+              service:
+                name: ${APP_PREFIX}-socket
+                port:
+                  number: 3001
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ${APP_PREFIX}-app
+                port:
+                  number: 3000

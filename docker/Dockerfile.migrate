@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+# Drizzle schema-sync runner. Runs as a Kubernetes Job before each rollout.
+
+FROM node:22-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache libc6-compat postgresql-client
+
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+
+COPY . .
+COPY docker/migrate-entrypoint.sh /usr/local/bin/migrate-entrypoint.sh
+RUN chmod +x /usr/local/bin/migrate-entrypoint.sh
+
+ENV NODE_ENV=production
+
+ENTRYPOINT ["/usr/local/bin/migrate-entrypoint.sh"]

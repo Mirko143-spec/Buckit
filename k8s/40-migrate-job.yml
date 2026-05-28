@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${APP_PREFIX}-migrate-${CI_COMMIT_SHORT_SHA}
+  labels:
+    app.kubernetes.io/name: grupp-5-migrate
+    app.kubernetes.io/instance: ${APP_PREFIX}
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: grupp-5-migrate
+        app.kubernetes.io/instance: ${APP_PREFIX}
+    spec:
+      restartPolicy: Never
+      imagePullSecrets:
+        - name: ${IMAGE_PULL_SECRET}
+      containers:
+        - name: migrate
+          image: ${MIGRATE_IMAGE}
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: ${APP_PREFIX}-migrate-env
