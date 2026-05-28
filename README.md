@@ -39,7 +39,9 @@ Involuntary loneliness is one of the greatest societal challenges of our time. B
 * **Advanced Search with Fallback**: A combination of exact search (Trigram/ILike) and "Fuzzy search" (PostgreSQL Similarity) that provides smart suggestions ("Did you mean...?") if the user misspells a word.
 * **Responsive Mobile Focus**: Optimized mobile interface with a smooth bottom navigation to make the app easy to use on the go.
 
----🛠 Tech Stack ##Frontend
+## Tech Stack
+
+### Frontend
 
 
 
@@ -74,11 +76,11 @@ Infrastructure & Tooling
 * **ESLint**
 * **Figma** (Design and planning)
 
-## 🔮 Framtida utveckling & Roadmap
+## Framtida utveckling & Roadmap
 
 - **AI-Assisterad Aktivitetsplanering:** Integrering av LLM (t.ex. OpenAI) för att automatiskt generera förslag på specifika platser (t.ex. museer eller caféer) baserat på användarens hemort, samt ge förslag på isbrytare för att underlätta det första fysiska mötet.
 - **Buckit for Business (Kontextuella grupperbjudanden):** En affärsmodell där lokala företag (restauranger, AW-ställen, aktivitetsföretag) kan annonsera riktade grupperbjudanden. Exempelvis: *"Kom 6 personer från Buckit och få 20% rabatt"*. Detta sänker tröskeln för deltagarna att bjuda in fler, samtidigt som det skapar en hållbar intäktsmodell för plattformen.
 
-📦 Installation and Local Development
+## Installation and Local Development
 
-# See [TECHNICAL.md – Local development](docs/TECHNICAL.md#local-development)
+For setup instructions, environment variables, database migrations, and running the app locally, see [TECHNICAL.md](docs/TECHNICAL.md).
